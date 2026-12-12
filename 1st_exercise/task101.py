@@ -16,7 +16,7 @@ class rigid_map:
 
         reg_matrix=np.eye(n_features+1)
         reg_matrix[0,0]=0.0
-        #change the first element to 0.0
+
 
         A=X_b.T @ X_b +  self.alpha*reg_matrix
         b=X_b.T @ y
@@ -25,7 +25,6 @@ class rigid_map:
 
         self.intercept_=weights[0]
         self.coef_=weights[1:]
-        # returns the current stus of the obj + enables chaining multiple fns
         return self
     def predict(self,X:np.ndarray)->np.ndarray:
         X=np.asarray(X,dtype=np.float64)
@@ -40,11 +39,10 @@ class rigid_map:
 if __name__=="__main__":
     from sklearn.datasets import load_diabetes
     from sklearn.linear_model import Ridge
-
+    #sklearns version of what we made
     X,y=load_diabetes(return_X_y=True)
-
     scratch=rigid_map(alpha=1.0).fit(X,y)
     sk_ridge=Ridge(alpha=1.0,solver="cholesky").fit(X,y)
-    print("Max coef diff:     ", np.max(np.abs(scratch.coef_ - sk_ridge.coef_)))
-    print("Intercept diff:    ", abs(scratch.intercept_ - sk_ridge.intercept_))
-    print("Scratch Train RMSE:", round(scratch.rmse(X, y), 4))
+    print("max coeff difference", np.max(np.abs(scratch.coef_ - sk_ridge.coef_)))
+    print("intercept difference", abs(scratch.intercept_ - sk_ridge.intercept_))
+    print("RMSE error", round(scratch.rmse(X, y), 4))

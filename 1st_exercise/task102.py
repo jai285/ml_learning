@@ -27,8 +27,6 @@ def plot_ridge_learning_curves(X, y, alphas=(1e-3, 100.0)):
             scoring="neg_root_mean_squared_error",
             n_jobs=-1,
         )
-
-        # Convert negative RMSE to positive RMSE
         train_rmse = -train_scores
         val_rmse = -val_scores
 
@@ -53,13 +51,14 @@ def plot_ridge_learning_curves(X, y, alphas=(1e-3, 100.0)):
             color="#d62728",
         )
 
-        ax.set_title(f"Ridge Learning Curve (alpha={alpha})")
-        ax.set_xlabel("Training Set Size")
+        ax.set_title(f"ridge curve (alpha={alpha}) (Y)")
+        ax.set_xlabel("training sets size (X->)")
         ax.grid(True, linestyle="--", alpha=0.5)
         ax.legend(loc="upper right")
 
     axes[0].set_ylabel("RMSE (lower is better)")
     plt.tight_layout()
+    plt.savefig("assets_1/task102_img.png", dpi=150, bbox_inches="tight")
     plt.show()
 
 
