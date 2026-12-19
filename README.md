@@ -10,10 +10,12 @@ exercise 1: coding Rigid L2 regression using numpy and compairing it with sk-lea
 
 exercise 3: Defining the MDP of a 5X5 grid world and comparing the value iteration and policy iteration algorithms on it.
 
+exercise 4: Implementing a DQN on the gymnasium cart pole v1 environment 
+
 ## fundamentals used
 -CS229 ML concepts and theory
 
--Python-NumPy,scikit-learn,Matplotlib
+-Python-NumPy,scikit-learn,Matplotlib,Gymnasium,pytorch
 
 ## Repository Structure
 
@@ -33,5 +35,7 @@ ml/
 │   └── task202.py
 ├── 3rd_exercise/
 │   └── test301.py
+├── 4th_exercise/
+│   └── task401.py
 ├── .gitignore
 └── README.md
